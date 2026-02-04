@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Oats - Overnight Oats Recipe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #e8dcc5;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #6bb5c5, #4a9fb0);
+            padding: 20px 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: normal;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex-shrink: 0;
+        }
+
+        .print-recipe-btn {
+            background: linear-gradient(to bottom, #6bb5c5, #5aa8b8);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .print-recipe-btn:hover {
+            background: linear-gradient(to bottom, #5aa8b8, #4a9fb0);
+        }
+
+        /* Recipe Section */
+        .recipe-section {
+            flex: 1;
+            background-color: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-card {
+            padding: 30px;
+        }
+
+        h2 {
+            color: #6bb5c5;
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .recipe-info {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .recipe-info p {
+            font-size: 14px;
+        }
+
+        .recipe-details {
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            color: #6bb5c5;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .recipe-details ul,
+        .recipe-details ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .recipe-details li {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .recipe-details p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .recipe-details p strong {
+            color: #6bb5c5;
+        }
+
+        /* Shop Section */
+        .shop-section {
+            background-color: #d4c4a8;
+            padding: 20px;
+            margin: -30px -30px -30px -30px;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .shop-now-btn {
+            background: linear-gradient(to bottom, #6bb5c5, #5aa8b8);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .shop-now-btn:hover {
+            background: linear-gradient(to bottom, #5aa8b8, #4a9fb0);
+        }
+
+        .shop-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        /* Products Grid */
+        .products {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product {
+            background-color: white;
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            max-width: 200px;
+            border: 1px solid #bbb;
+        }
+
+        .product img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .product p {
+            font-size: 13px;
+            color: #333;
+        }
+
+        /* Responsive Design - 500px breakpoint */
+        @media (max-width: 500px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .products {
+                flex-direction: column;
+            }
+            
+            .product {
+                max-width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .shop-now-btn {
+                position: static;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo.svg" alt="Cool Oats Logo" class="logo-icon">
+                <h1>Cool Oats</h1>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#recipes">Recipes</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <aside class="sidebar">
+                <button class="print-recipe-btn">Print Recipe</button>
+            </aside>
+
+            <section class="recipe-section">
+                <div class="recipe-card">
+                    <h2>Overnight Oats Recipe</h2>
+                    
+                    <div class="recipe-info">
+                        <p><strong>Prep time:</strong> 2 min</p>
+                        <p><strong>Refrigeration time:</strong> 2 min</p>
+                        <p><strong>Rating:</strong> 4.5/5.00</p>
+                    </div>
+
+                    <div class="recipe-details">
+                        <h3>Ingredients</h3>
+                        <ul>
+                            <li>1/2 cup plain Greek yogurt</li>
+                            <li>1/2 cup (heaping) rolled oats</li>
+                            <li>1/2 cup unsweetened milk of choice</li>
+                            <li>1 tablespoon chia seeds (optional but recommended)</li>
+                            <li>1/2 teaspoon vanilla extract</li>
+                            <li>Pinch of salt</li>
+                            <li>0-2 tablespoons honey or maple syrup</li>
+                        </ul>
+
+                        <h3>Instructions</h3>
+                        <ol>
+                            <li>Whisk together all ingredients in a medium-sized mixing bowl. Spoon into a jar with a tight-fitting lid.</li>
+                            <li>Close and refrigerate for at least 4 hours, but preferably overnight before eating.</li>
+                        </ol>
+
+                        <h3>Suggested Dietary Swaps</h3>
+                        <p><strong>Vegan</strong><br>
+                        Use plant-based milk, plant-based yogurt, and maple syrup for sweetener</p>
+                        
+                        <p><strong>Sugar-Free</strong><br>
+                        Drop the sweetener and use 1/2 mashed ripe banana.</p>
+                        
+                        <p><strong>Gluten-Free</strong><br>
+                        Use gluten-free oats.</p>
+                    </div>
+
+                    <div class="shop-section">
+                        <button class="shop-now-btn">Shop Now</button>
+                        
+                        <h3>Recommended Products</h3>
+                        <div class="products">
+                            <div class="product">
+                                <img src="oats.jpg" alt="Rolled Oats">
+                                <p>Rolled Oats, $12.99</p>
+                            </div>
+                            <div class="product">
+                                <img src="chia.jpg" alt="Chia Seeds">
+                                <p>Chia Seeds, $16.99</p>
+                            </div>
+                            <div class="product">
+                                <img src="pecans.jpg" alt="Pecans">
+                                <p>Pecans, $13.99</p>
+                            </div>
+                            <div class="product">
+                                <img src="maple-syrup.jpg" alt="Maple Syrup">
+                                <p>Maple Syrup, $15.99</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
